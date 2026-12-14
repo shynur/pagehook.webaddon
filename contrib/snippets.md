@@ -36,5 +36,6 @@ if (location.pathname.startsWith('/developers/docs/')) {
     document.querySelector("body > div > nav").remove()
     document.querySelector("body > div > div > div > nav > a").remove()
     document.querySelector("#main-content > div:nth-child(2)").remove()
+    ;[...document.querySelectorAll('*')].find(el => el.textContent==='Know of a community resource that helped you? Edit this page and add it!')?.remove()
 }
 ```
