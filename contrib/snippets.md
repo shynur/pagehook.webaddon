@@ -1,0 +1,20 @@
+<docs.soliditylang.org>:
+
+```js
+await new Promise(r => setTimeout(r, 1e3))
+document.querySelector("body > div.unified-wrapper > div.unified-header > div").remove()
+document.querySelector("body > readthedocs-flyout").remove()
+document.querySelector("#content > div > div:nth-child(1)").remove()
+document.querySelector("#content > div > div > div > section > h1").remove()
+document.querySelector("body > div.unified-wrapper > div.wy-grid-for-nav > nav > div > div.wy-side-nav-search > div.switch-menus").remove()
+document.querySelector("#rtd-search-form > input[type=text]:nth-child(1)").placeholder=''
+document.querySelector("#content > div > footer").remove()
+;[...document.querySelector("body > div.unified-wrapper > div.wy-grid-for-nav > nav > div > div.wy-menu.wy-menu-vertical > ul:nth-child(10)").children].filter(c=>c.textContent.includes('Breaking Changes')).forEach(e=>e.remove())
+document.querySelector("#content > div").style.margin=0
+document.querySelector("body > div.unified-wrapper").style.margin=0
+document.querySelector("#content").style.padding=0
+document.querySelector("#content").style.marginTop=0
+document.head.insertAdjacentHTML('beforeend', '<style>.unified-wrapper .wy-grid-for-nav .wy-nav-content .rst-content{max-width:none!important;margin-inline:0!important}</style>')
+Object.assign(document.querySelector("body > div.unified-wrapper > div.wy-grid-for-nav > nav").style, {top:"0px"})
+document.querySelector("body > div.unified-wrapper").style.setProperty("max-width", "none", "important")
+```
