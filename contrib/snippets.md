@@ -18,3 +18,23 @@ document.head.insertAdjacentHTML('beforeend', '<style>.unified-wrapper .wy-grid-
 Object.assign(document.querySelector("body > div.unified-wrapper > div.wy-grid-for-nav > nav").style, {top:"0px"})
 document.querySelector("body > div.unified-wrapper").style.setProperty("max-width", "none", "important")
 ```
+
+---
+
+<https://ethereum.org/developers/docs>:
+
+```js
+await new Promise(r => setTimeout(r, 1e3))
+if (location.pathname.startsWith('/developers/docs/')) {
+    document.querySelector("body > button").remove()
+    ;[...document.querySelectorAll('*')].find(el => el.textContent==='On this page')?.remove()
+    ;[...document.querySelectorAll('*')].find(el => el.textContent==='On this page')?.remove()
+    document.querySelector("body > div > footer").remove()
+    document.querySelector("#main-content > aside").remove()
+    document.querySelector("body > div > div > div > main > nav").remove()
+    document.querySelector("body > div > div > div > main > aside").remove()
+    document.querySelector("body > div > nav").remove()
+    document.querySelector("body > div > div > div > nav > a").remove()
+    document.querySelector("#main-content > div:nth-child(2)").remove()
+}
+```
