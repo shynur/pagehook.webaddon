@@ -21,12 +21,14 @@ document.querySelector("body > div.unified-wrapper").style.setProperty("max-widt
 
 ---
 
-<https://ethereum.org/developers/docs>:
+<https://ethereum.org/developers>:
 
 ```js
 await new Promise(r => setTimeout(r, 1e3))
+
+document.querySelector("body > button")?.remove()
+
 if (location.pathname.startsWith('/developers/docs/')) {
-    document.querySelector("body > button").remove()
     ;[...document.querySelectorAll('*')].find(el => el.textContent==='On this page')?.remove()
     ;[...document.querySelectorAll('*')].find(el => el.textContent==='On this page')?.remove()
     document.querySelector("body > div > footer").remove()
@@ -37,5 +39,15 @@ if (location.pathname.startsWith('/developers/docs/')) {
     document.querySelector("body > div > div > div > nav > a").remove()
     document.querySelector("#main-content > div:nth-child(2)").remove()
     ;[...document.querySelectorAll('*')].find(el => el.textContent==='Know of a community resource that helped you? Edit this page and add it!')?.remove()
+}
+if (/^\/developers\/tutorials\/.+$/.test(location.pathname)) {
+    document.querySelector("body > div > nav:nth-child(1)").remove()
+    document.querySelector("#main-content > nav").remove()
+    document.querySelector("#main-content > div.items-center").remove()
+    ;[...document.querySelectorAll('*')].find(el => el.textContent==='On this page')?.remove()
+    ;[...document.querySelectorAll('*')].find(el => el.textContent==='On this page')?.remove()
+    document.querySelector("body > div > footer").remove()
+    document.querySelector("#main-content > aside").remove()
+    document.querySelector("body > div > div > main > aside").remove()
 }
 ```
