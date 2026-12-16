@@ -51,3 +51,16 @@ if (/^\/developers\/tutorials\/.+$/.test(location.pathname)) {
     document.querySelector("body > div > div > main > aside").remove()
 }
 ```
+
+<https://vitalik.eth.limo>:
+
+```js
+document.querySelector("#color-mode-switch").remove()
+
+if (document.querySelector("#doc > small:nth-child(8)").textContent==='See all posts') {
+    document.querySelector("#doc > small:nth-child(8)").remove()
+    document.querySelector("#doc").style.maxWidth='99999999px'
+    document.querySelector("#doc").style.padding=0
+    document.querySelector("#doc").style.margin=0
+}
+```
