@@ -40,10 +40,20 @@ if (location.pathname.startsWith('/developers/docs/')) {
     document.querySelector("#main-content > div:nth-child(2)").remove()
     ;[...document.querySelectorAll('*')].find(el => el.textContent==='Know of a community resource that helped you? Edit this page and add it!')?.remove()
     document.querySelector("body > div > div > div").remove()
+    ;[...document.querySelectorAll('a')].flatMap(a => [...a.children].filter(e => e.matches('svg[data-label="arrow"]') && e.previousElementSibling?.matches('span')).flatMap(svg => [svg, svg.previousElementSibling])).forEach(e=>e.remove())
 }
 if (/^\/developers\/tutorials\/.+$/.test(location.pathname)) {
     document.querySelector("body > div > nav:nth-child(1)").remove()
     document.querySelector("#main-content > nav").remove()
+    document.querySelector("#main-content > div.items-center").remove()
+    ;[...document.querySelectorAll('*')].find(el => el.textContent==='On this page')?.remove()
+    ;[...document.querySelectorAll('*')].find(el => el.textContent==='On this page')?.remove()
+    document.querySelector("body > div > footer").remove()
+    document.querySelector("#main-content > aside").remove()
+    document.querySelector("body > div > div > main > aside").remove()
+}
+if (location.pathname==='/web3/') {
+    document.querySelector("body > div > nav:nth-child(1)").remove()
     document.querySelector("#main-content > div.items-center").remove()
     ;[...document.querySelectorAll('*')].find(el => el.textContent==='On this page')?.remove()
     ;[...document.querySelectorAll('*')].find(el => el.textContent==='On this page')?.remove()
